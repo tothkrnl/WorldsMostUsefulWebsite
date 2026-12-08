@@ -6,6 +6,21 @@
     <title>Document</title>
 </head>
 <body>
-    
+
+    <div class="doboz">
+        <h1>Dobókocka</h1>
+        <button onclick="dobas()">Dobás</button>
+        <input type="text" id="eredmeny" readonly>
+
+    </div>
+
+    <script>
+        function dobas(){
+            const randomSzam = Math.floor(Math.random() * 6) + 1;
+            const eredmeny = document.getElementById("eredmeny");
+            eredmeny.value = randomSzam;
+        }
+
+</script>
 </body>
 </html>
