@@ -1,26 +1,39 @@
-<!DOCTYPE html>
-<html lang="en">
+
+<!doctype html>
+<html lang="hu">
 <head>
-    <meta charset="UTF-8">
-    <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>Document</title>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Dobókocka</title>
 </head>
 <body>
+  <h1>Dobókocka</h1>
+  <p></p>
 
-    <div class="doboz">
-        <h1>Dobókocka</h1>
-        <button onclick="dobas()">Dobás</button>
-        <input type="text" id="eredmeny" readonly>
+  <button id="dobas">Dobás</button>
+  <p id="uzenet"></p>
+  <img id="kep" alt=" A véletlenszerűen dobott dobás" hidden>
 
-    </div>
+  <script>
+    const kepek = [
+      "",
+      "1.png",
+      "2.png",
+      "3.png",
+      "4.png",
+      "5.png",
+      "6.png"
+    ];
 
-    <script>
-        function dobas(){
-            const randomSzam = Math.floor(Math.random() * 6) + 1;
-            const eredmeny = document.getElementById("eredmeny");
-            eredmeny.value = randomSzam;
-        }
+    const gomb = document.getElementById("dobas");
+    const kep = document.getElementById("kep");
+    const uzenet = document.getElementById("uzenet");
 
-</script>
+    gomb.addEventListener("click", function () {
+      const veletlenIndex = Math.floor(Math.random() * kepek.length);
+      kep.src = kepek[veletlenIndex];
+      kep.hidden = false;
+    });
+  </script>
 </body>
 </html>
