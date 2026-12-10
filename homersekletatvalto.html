@@ -1,11 +1,45 @@
 <!DOCTYPE html>
-<html lang="en">
+<html lang="hu">
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>Document</title>
+    <title>Hőmérséklet-átváltó</title>
 </head>
 <body>
+    <h1>Hőmérséklet-átváltó</h1>
+    <p></p>
+
+    <label for="celsius">Celsius:</label>
+    <input type="number" id="celsius" placeholder="Celsius">
+    <label for="celMertekegyseg">Átváltás erre:</label>
+    <select id="celMertekegyseg">
+        <option value="fahrenheit">Fahrenheit</option>
+        <option value="kelvin">Kelvin</option>
+    </select>
+    <button id="convert">Átváltás</button>
+    <p id="result"></p>
+
+    <script>
+        const celsiusBemenet = document.getElementById("celsius");
+        const celMertekegyseg = document.getElementById("celMertekegyseg");
+        const atvaltoGomb = document.getElementById("convert");
+        const eredmenyBekezdes = document.getElementById("result");
+
+        atvaltoGomb.addEventListener("click", function () {
+            const celsiusErtek = parseFloat(celsiusBemenet.value);
+            if (!isNaN(celsiusErtek)) {
+                if (celMertekegyseg.value === "kelvin") {
+                    const kelvinErtek = celsiusErtek + 273.15;
+                    eredmenyBekezdes.textContent = `${celsiusErtek} °C = ${kelvinErtek.toFixed(2)} K`;
+                } else {
+                    const fahrenheitErtek = (celsiusErtek * 9/5) + 32;
+                    eredmenyBekezdes.textContent = `${celsiusErtek} °C = ${fahrenheitErtek.toFixed(2)} °F`;
+                }
+            } else {
+                eredmenyBekezdes.textContent = "Kérlek, adj meg egy érvényes számot!";
+            }
+        });
+    </script>
     
 </body>
 </html>
