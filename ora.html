@@ -1,33 +1,39 @@
 <!DOCTYPE html>
 <html lang="en">
+
 <head>
-    <meta charset="UTF-8">
-    <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>Document</title>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <link rel="stylesheet" href="ora.css">
+  <title>Document</title>
 </head>
+
 <body onload="startTime()">
 
-<h2>Pontos idő</h2>
+  <h1>Pontos idő</h1>
 
-<div id="txt"></div>
+  <div id="txt">
+    <script>
+      function startTime() {
+        const today = new Date();
+        let h = today.getHours();
+        let m = today.getMinutes();
+        let s = today.getSeconds();
+        m = checkTime(m);
+        s = checkTime(s);
+        document.getElementById('txt').innerHTML = h + ":" + m + ":" + s;
+        setTimeout(startTime, 1000);
+      }
 
-<script>
-function startTime() {
-  const today = new Date();
-  let h = today.getHours();
-  let m = today.getMinutes();
-  let s = today.getSeconds();
-  m = checkTime(m);
-  s = checkTime(s);
-  document.getElementById('txt').innerHTML =  h + ":" + m + ":" + s;
-  setTimeout(startTime, 1000);
-}
+      function checkTime(i) {
+        if (i < 10) { i = "0" + i };
+        return i;
+      }
+    </script>
+  </div>
 
-function checkTime(i) {
-  if (i < 10) {i = "0" + i};
-  return i;
-}
-</script>
-    
+
+
 </body>
+
 </html>
